@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الفترة الثانية - مادة الرياضيات - الصف السادس الابتدائي</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+      background: #f3f6fb;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+    .header p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.98rem;
+    }
+    .student-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+    .student-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .student-box input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      outline: none;
+    }
+    .student-box input:focus { border-color: #2563eb; }
+    .section-title {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-right: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 24px 0 14px;
+    }
+    .question-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .q-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .math-block-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: block;
+      text-align: center;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+    .tally-box {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .tally-group {
+      display: inline-flex;
+      position: relative;
+      height: 22px;
+      padding: 0 2px;
+      align-items: center;
+    }
+    .tally-group span {
+      display: inline-block;
+      width: 2px;
+      height: 20px;
+      background: #0f172a;
+      margin: 0 2px;
+    }
+    .tally-group.five::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: #0f172a;
+      transform: rotate(-28deg);
+      left: -1px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 4px;
+      font-size: 0.92rem;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid #0f172a;
+      padding: 0 4px 2px;
+    }
+    .frac .den { padding: 2px 4px 0; }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .options { grid-template-columns: 1fr; }
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option-item:hover {
+      background: #f8fafc;
+      border-color: #2563eb;
+    }
+    .option-item input {
+      accent-color: #2563eb;
+      transform: scale(1.15);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #16a34a;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    .submit-btn:hover { background: #15803d; }
+    .submit-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      border: 2px solid #2563eb;
+      border-radius: 14px;
+      padding: 18px;
+      background: #f8fafc;
+    }
+    .score-banner {
+      background: #1d4ed8;
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+    .detail-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .detail-item.correct { border-right: 4px solid #16a34a; }
+    .detail-item.wrong { border-right: 4px solid #dc2626; }
+    .badge-ok { color: #15803d; font-weight: bold; }
+    .badge-no { color: #dc2626; font-weight: bold; }
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn-secondary {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      background: #0284c7;
+    }
+    .btn-whatsapp { background: #059669; }
+    .error-msg {
+      color: #dc2626;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .success-msg {
+      color: #15803d;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>اختبار الفترة الثانية – مادة الرياضيات</h1>
+    <p>الصف السادس الابتدائي | الدرجة الكلية: 20 درجة (درجة لكل سؤال)</p>
+  </div>
+
+  <div class="student-box">
+    <label for="studentName">اسم الطالب الثلاثي (إجباري):</label>
+    <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي هنا..." required />
+  </div>
+
+  <form id="quizForm">
+    <div class="section-title">أولاً: أسئلة الاختيار من متعدد (10 أسئلة)</div>
+    <div id="mcqContainer"></div>
+
+    <div class="section-title">ثانياً: أسئلة الصح والخطأ (10 أسئلة)</div>
+    <div id="tfContainer"></div>
+
+    <div id="errorMsg" class="error-msg"></div>
+    <div id="saveMsg" class="success-msg"></div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      إرسال الإجابات وعرض النتيجة
+    </button>
+  </form>
+
+  <div id="resultBox" class="result-box">
+    <div class="score-banner" id="scoreBanner"></div>
+    <h3 style="margin-top:0;">تفاصيل إجابات الأسئلة:</h3>
+    <div id="detailsList"></div>
+
+    <div class="actions-row">
+      <button type="button" class="btn-secondary btn-whatsapp" id="whatsappBtn">
+        إرسال النتيجة للمعلم عبر واتساب
+      </button>
+      <button type="button" class="btn-secondary" id="copyBtn">
+        نسخ تقرير النتيجة
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+
+  // ربط Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQ0AQoSKlLNSF_nQeEdZ5M-XBECscYR9w",
+    authDomain: "mathematics-799ae.firebaseapp.com",
+    projectId: "mathematics-799ae",
+    storageBucket: "mathematics-799ae.firebasestorage.app",
+    messagingSenderId: "50399126508",
+    appId: "1:50399126508:web:9e2b5fb1f8832039fa96c9",
+    measurementId: "G-C54D5LQZVP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const mcqQuestions = [
+    {
+      id: 1,
+      text: 'العلامة <span class="tally-box"><span class="tally-group five"><span></span><span></span><span></span><span></span><span></span></span><span class="tally-group"><span></span><span></span><span></span></span></span> تمثل:',
+      options: ["7", "4", "5", "6"],
+      answer: "4"
+    },
+    {
+      id: 2,
+      text: 'تقدير جمع العددين <span class="math-ltr">39 + 61</span> يساوي:',
+      options: ["101", "800", "900", "100"],
+      answer: "100"
+    },
+    {
+      id: 3,
+      text: 'العدد الذي يجعل الجملة العددية الآتية صحيحة؟<span class="math-block-ltr">(18 + 34) + 7 = 18 + (□ + 7)</span>',
+      options: ["18", "34", "7", "100"],
+      answer: "34"
+    },
+    {
+      id: 4,
+      text: "الجملة العددية فيما يلي هي:",
+      options: [
+        '<span class="math-ltr">7 × 2</span>',
+        '<span class="math-ltr">3 + 4</span>',
+        '<span class="math-ltr">5 - 2</span>',
+        '<span class="math-ltr">3 + 7 = 10</span>'
+      ],
+      answer: '<span class="math-ltr">3 + 7 = 10</span>'
+    },
+    {
+      id: 5,
+      text: 'ناتج ضرب <span class="math-ltr">13 × 3 =</span>',
+      options: ["15", "123", "26", "39"],
+      answer: "39"
+    },
+    {
+      id: 6,
+      text: "عدد خطوات حل المسألة:",
+      options: ["5", "2", "6", "4"],
+      answer: "4"
+    },
+    {
+      id: 7,
+      text: "أي الأعداد الآتية أولي؟",
+      options: ["4", "6", "27", "13"],
+      answer: "13"
+    },
+    {
+      id: 8,
+      text: '<span class="math-ltr">5 × 3 + 15 =</span>',
+      options: ["30", "40", "225", "50"],
+      answer: "30"
+    },
+    {
+      id: 9,
+      text: "سبعة تربيع تساوي:",
+      options: ["49", "14", "51", "42"],
+      answer: "49"
+    },
+    {
+      id: 10,
+      text: 'اختر الرمز المناسب للمقارنة: <span class="math-ltr">0.2 ( ... ) 2.00</span>',
+      options: ["=", ">", "<", "+"],
+      answer: "<"
+    }
+  ];
+
+  const tfQuestions = [
+    {
+      id: 11,
+      text: 'القاسم المشترك الأكبر للأعداد (6 ، 8 ، 12) هو 2',
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 12,
+      text: "المتوسط الحسابي للأعداد (3 ، 4 ، 5) هو 4",
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 13,
+      text: "المضاعف المشترك الأصغر للأعداد (4 ، 6 ، 8) هو 12",
+      options: ["صح", "خطأ"],
+      answer: "خطأ"
+    },
+    {
+      id: 14,
+      text: "الأعداد (4.51 ، 4.31 ، 4.30 ، 4.14) مرتبة ترتيب تنازلي",
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 15,
+      text: "عند تقريب العدد 6.54 لأقرب جزء من عشرة يعطي 6.5",
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 16,
+      text: "إذا كانت ن = 4 فإن قيمة 3ن + 6 هي 18",
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 17,
+      text: "المنوال للأعداد (7 ، 6 ، 9 ، 7) هو 7",
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 18,
+      text: "عدد الطرق المختلفة لجلوس 3 أشخاص بجوار بعضهم 3",
+      options: ["صح", "خطأ"],
+      answer: "خطأ"
+    },
+    {
+      id: 19,
+      text: '0.3 = <span class="frac"><span class="num">3</span><span class="den">10</span></span>',
+      options: ["صح", "خطأ"],
+      answer: "صح"
+    },
+    {
+      id: 20,
+      text: '0.45 = <span class="frac"><span class="num">8</span><span class="den">20</span></span>',
+      options: ["صح", "خطأ"],
+      answer: "خطأ"
+    }
+  ];
+
+  const allQuestions = [...mcqQuestions, ...tfQuestions];
+
+  function renderQuestions(list, targetId) {
+    const container = document.getElementById(targetId);
+
+    list.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+
+      const optionsHtml = q.options.map((opt, idx) => `
+        <label class="option-item">
+          <input type="radio" name="q_${q.id}" value="${idx}" required />
+          <span>${opt}</span>
+        </label>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="q-title">س${q.id}: ${q.text}</div>
+        <div class="options">${optionsHtml}</div>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  renderQuestions(mcqQuestions, "mcqContainer");
+  renderQuestions(tfQuestions, "tfContainer");
+
+  let lastReportText = "";
+  let submitted = false;
+
+  document.getElementById("quizForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (submitted) return;
+
+    const nameInput = document.getElementById("studentName");
+    const studentName = nameInput.value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+    const saveMsg = document.getElementById("saveMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    errorMsg.textContent = "";
+    saveMsg.textContent = "";
+
+    if (!studentName || studentName.length < 3) {
+      errorMsg.textContent = "يرجى كتابة اسم الطالب الثلاثي أولاً.";
+      nameInput.focus();
+      return;
+    }
+
+    let score = 0;
+    const detailsList = document.getElementById("detailsList");
+    detailsList.innerHTML = "";
+
+    const reportLines = [
+      "اختبار الفترة الثانية - مادة الرياضيات (الصف السادس الابتدائي)",
+      `اسم الطالب: ${studentName}`,
+      ""
+    ];
+
+    const savedAnswers = {};
+
+    for (const q of allQuestions) {
+      const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+
+      if (!checked) {
+        errorMsg.textContent = `يرجى الإجابة على السؤال رقم (${q.id}) لأنه إجباري.`;
+        return;
+      }
+
+      const chosenIdx = Number(checked.value);
+      const chosenText = q.options[chosenIdx];
+      const isCorrect = chosenText === q.answer;
+
+      if (isCorrect) score += 1;
+
+      savedAnswers[q.id] = {
+        selectedIndex: chosenIdx,
+        selectedAnswer: chosenText.replace(/<[^>]+>/g, "").trim(),
+        correct: isCorrect
+      };
+
+      const plainQuestion = q.text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const plainChosen = chosenText.replace(/<[^>]+>/g, "").trim();
+      const plainAnswer = q.answer.replace(/<[^>]+>/g, "").trim();
+
+      const item = document.createElement("div");
+      item.className = `detail-item ${isCorrect ? "correct" : "wrong"}`;
+
+      item.innerHTML = `
+        <div><strong>س${q.id}:</strong> ${q.text}</div>
+        <div>إجابتك: ${chosenText} —
+          <span class="${isCorrect ? "badge-ok" : "badge-no"}">
+            ${isCorrect ? "صحيحة (1/1)" : "خاطئة (0/1)"}
+          </span>
+        </div>
+        ${!isCorrect ? `<div>الإجابة الصحيحة: <strong>${q.answer}</strong></div>` : ""}
+      `;
+
+      detailsList.appendChild(item);
+
+      reportLines.push(
+        `س${q.id} (${plainQuestion}): إجابته [${plainChosen}] -> ${isCorrect ? "صح" : `خطأ (الصحيح: ${plainAnswer})`}`
+      );
+    }
+
+    reportLines.splice(
+      2,
+      0,
+      `النتيجة النهائية: ${score} من ${allQuestions.length}`,
+      "-------------------"
+    );
+
+    lastReportText = reportLines.join("\n");
+
+    const scoreBanner = document.getElementById("scoreBanner");
+
+    scoreBanner.innerHTML = `
+      <h2>النتيجة النهائية: ${score} / ${allQuestions.length}</h2>
+      <div>الطالب: <strong>${studentName}</strong></div>
+    `;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جارٍ حفظ النتيجة...";
+
+    try {
+      // تسجيل دخول الطالب بشكل مجهول
+      const userCredential = await signInAnonymously(auth);
+
+      // إرسال النتيجة إلى قاعدة بيانات Firebase
+      await addDoc(collection(db, "quizResults"), {
+        studentName: studentName,
+        score: score,
+        total: 20,
+        answers: savedAnswers,
+        uid: userCredential.user.uid,
+        createdAt: serverTimestamp()
+      });
+
+      saveMsg.textContent = "تم حفظ نتيجتك بنجاح وإرسالها للمعلم.";
+
+      submitted = true;
+      submitBtn.textContent = "تم إرسال الاختبار بنجاح";
+
+    } catch (error) {
+      console.error("Firebase error:", error);
+
+      saveMsg.textContent = "";
+      errorMsg.textContent =
+        "تعذر حفظ النتيجة في قاعدة البيانات. يمكنك إرسال التقرير للمعلم عبر واتساب.";
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "إعادة محاولة الإرسال";
+    }
+
+    const resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function() {
+    if (!lastReportText) return;
+
+    navigator.clipboard.writeText(lastReportText).then(() => {
+      alert("تم نسخ تقرير النتيجة بنجاح.");
+    }).catch(() => {
+      alert("تعذر النسخ تلقائيًا. يمكنك إرسال النتيجة عبر واتساب.");
+    });
+  });
+
+  document.getElementById("whatsappBtn").addEventListener("click", function() {
+    if (!lastReportText) return;
+
+    const url = `https://wa.me/?text=${encodeURIComponent(lastReportText)}`;
+    window.open(url, "_blank");
+  });
+
+</script>
+</body>
+</html>
